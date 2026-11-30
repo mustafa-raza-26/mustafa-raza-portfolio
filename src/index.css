@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ink text-slate-200 font-display antialiased;
+  background-image:
+    linear-gradient(rgba(139,92,246,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.card { @apply rounded-2xl border border-line bg-panel/80 backdrop-blur; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition; }
+.btn-primary { @apply bg-lime text-ink hover:brightness-110; }
+.btn-ghost { @apply border border-line hover:border-lime hover:text-lime; }
+.input { @apply w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-lime; }
+.section-title { @apply font-mono text-sm text-lime mb-2; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .7s ease both; }
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { animation: blink 1s steps(1) infinite; }

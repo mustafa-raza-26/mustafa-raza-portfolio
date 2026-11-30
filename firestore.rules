@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'mustafaraza2569@gmail.com';
+    }
+    match /projects/{id}       { allow read: if true; allow write: if isAdmin(); }
+    match /certifications/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','message','createdAt','read'])
+                    && request.resource.data.name is string && request.resource.data.name.size() < 100
+                    && request.resource.data.message is string && request.resource.data.message.size() < 3000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
